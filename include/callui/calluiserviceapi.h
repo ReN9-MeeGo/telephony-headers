@@ -41,7 +41,7 @@ Q_SIGNALS:
 
 private:
     Q_DISABLE_COPY(CallUiServiceApi)
-    CallUiServiceApiPrivate *d;
+    CallUiServiceApiPrivate *const d;
 };
 
 }

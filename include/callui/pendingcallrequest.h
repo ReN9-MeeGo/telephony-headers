@@ -43,7 +43,7 @@ private:
     void setFinishedWithError(const QString &name, const QString &message);
 
     Q_DISABLE_COPY(PendingCallRequest)
-    PendingCallRequestPrivate *d;
+    PendingCallRequestPrivate *const d;
 };
 
 }
