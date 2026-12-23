@@ -6,9 +6,9 @@ SYSROOT ?= $(MADDE)/sysroots/harmattan_sysroot_10.2011.34-1_slim
 TARGETS ?= $(HOME)/MeeGo/telephony-targets
 Q       := $(SYSROOT)/usr/include/qt4
 I       := $(SYSROOT)/usr/include
-INCLUDES := $(foreach d,dialerui callui contactswidgets contactsvoicemail messagingif commhistory,-Iinclude/$(d)) \
+INCLUDES := $(foreach d,dialerui callui contactswidgets contactsvoicemail messagingif commhistory emergencycaller,-Iinclude/$(d)) \
             -I$(Q) -I$(Q)/QtCore -I$(Q)/QtGui -I$(Q)/QtDBus -I$(Q)/QtMobility -I$(Q)/QtContacts -I$(I)/meegotouch
-CXXFLAGS := --sysroot=$(SYSROOT) -O2 -fPIC -fvisibility=hidden -Wall -W -Wno-psabi $(INCLUDES)
+CXXFLAGS := --sysroot=$(SYSROOT) -O2 -fPIC -fvisibility=hidden -Wall -W -Wno-psabi -DM_APPLICATION_NAME=\"check\" $(INCLUDES)
 HDRS    := $(wildcard include/*/*.h)
 
 check:

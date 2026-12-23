@@ -8,12 +8,13 @@ def nm(*a):
     return {l.split()[-1] for l in out.splitlines() if l.strip()}
 
 def find(pat):
-    return [f for f in glob.glob(targets + '/*/usr/**/' + pat, recursive=True)][0]
+    return [f for f in glob.glob(targets + '/*/usr/**/' + pat, recursive=True) if __import__('os').path.isfile(f)][0]
 
 consumers = ['call-ui', 'call-history', 'libdialerui0.so.0.0.12', 'libcallui0.so.2.2011.08',
-             'libstatusindicatormenu-call.so']
+             'libstatusindicatormenu-call.so', 'celluid']
 libs = ['libdialerui0.so.0.0.12', 'libcallui0.so.2.2011.08', 'libcontactswidgets.so.0.12.42',
-        'libcontactsvoicemail.so.0.12.42', 'libmessagingif0.so.0.0.27', 'libcommhistory.so.0.0.1']
+        'libcontactsvoicemail.so.0.12.42', 'libmessagingif0.so.0.0.27', 'libcommhistory.so.0.0.1',
+        'libemergencycaller.so.0.57.0-2+0m7']
 und = set()
 for c in consumers:
     und |= nm('-D', '-u', find(c))

@@ -15,6 +15,9 @@
 #include "voicemailstore.h"
 #include "messagingif.h"
 #include "callmodel.h"
+#include "callhandler.h"
+#include "inputwidget.h"
+#include "numpad.h"
 
 template <int A, int B> struct Same;
 template <int A> struct Same<A, A> { enum { ok = 1 }; };
@@ -109,3 +112,17 @@ int history(QThread *t)
         + e.direction() + e.remoteUid().size() + e.startTime().isValid();
 }
 const QMetaObject *callModelMeta() { return &CallModel::staticMetaObject; }
+
+typedef InputWidget Alias_InputWidget;                    SIZE(InputWidget, 0xa0);
+typedef CallHandler Alias_CallHandler;                    SIZE(CallHandler, 0x1c);
+void emergency(QObject *o, QGraphicsItem *i)
+{
+    CallHandler h(o);
+    h.isEmergencyNumber(QString()); h.startEmergencyCall(QString()); h.startDialerUi(i);
+    InputWidget w(i, true);
+    w.setTitleText(QString()); w.setHintText(QString()); w.setMaxLength(8); w.clear(); w.setText(w.text());
+    w.setMode(InputWidget::ModeNormal); w.editField();
+    Numpad n(i, QString());
+    n.setLeftBottom(QString(), QString(), QString()); n.setRightBottom(QString(), QString(), QString());
+    n.retranslateRightBottom(QString(), QString()); n.button(1);
+}

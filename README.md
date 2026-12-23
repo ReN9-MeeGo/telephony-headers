@@ -16,6 +16,7 @@ Add one `-I<this repo>/include/<dir>` per directory you need. The headers also n
 | contactsvoicemail | libcontactsvoicemail.so.0.12.42 | same |
 | messagingif | libmessagingif0.so.0.0.27 | same. The proxy, sendSMS and the VCard functions are left out |
 | commhistory | libcommhistory.so.0.0.1 | upstream, unmodified: github.com/sailfishos/libcommhistory, tag `harmattan/1.3.12.5`, src/*.h (LGPL 2.1) |
+| emergencycaller | libemergencycaller.so.0.57.0 | dynsym, moc data, RTTI, vtables, `operator new` sizes. Authoritative, kept in step with libemergencycaller-match |
 
 libcontactsutils is needed at link time only (no consumer imports from it).
 
