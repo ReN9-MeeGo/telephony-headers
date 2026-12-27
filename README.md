@@ -48,3 +48,10 @@ libcontactsutils is needed at link time only (no consumer imports from it).
   `MessagingIf(preferredService)`, and the constructors' `parent`.
 - `explicit`, and constness of functions that are not exported as const.
 - MultiContactsSheet's member types, the name of the VoicemailDialog constructor argument.
+
+## License
+
+Our work here is
+under the GNU LGPL 2.1, like the open MeeGo Touch projects. See `LICENSE.LGPL`.
+Files with their own license notice keep it. This gives no rights to
+Nokia's original closed programs.
